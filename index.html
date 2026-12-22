@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SolarKit — Rooftop Solar That Pays For Itself</title>
+<meta name="description" content="Size your rooftop solar, work out the PM Surya Ghar subsidy, monthly saving and payback in plain words. Free, no signup.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0} :root{--paper:#faf3e7;--ink:#2b1a10;--mut:#7a5c48;--bronze:#b07a3f;--amber:#e8a33d;--terra:#c65a35;--card:#fffaf0;--line:#e8d8c2;--dark:#241207}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:Fraunces,serif;line-height:1.08} .wrap{max-width:1080px;margin:auto;padding:0 18px 70px}
+#intro{position:fixed;inset:0;background:radial-gradient(circle at 50% 78%,#e8a33d,#7a3418 55%,#241207);z-index:50;display:grid;place-items:center;color:#fff7e8;text-align:center;cursor:pointer;transition:opacity .6s,visibility .6s}
+#intro.gone{opacity:0;visibility:hidden} .sun{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#ffe9b0,#e8a33d);margin:auto;animation:rise 2.2s ease both;box-shadow:0 0 70px #e8a33d}
+@keyframes rise{from{transform:translateY(90px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+#intro h1{font-size:clamp(44px,9vw,84px);animation:up 1s .4s both} #intro p{animation:up 1s .8s both;opacity:.9}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.bar{height:4px;background:#ffffff33;width:190px;margin:22px auto;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#ffe9b0;animation:fill 3.4s linear both}@keyframes fill{from{width:0}to{width:100%}}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.logo{font-family:Fraunces;font-size:28px;font-weight:700}.logo span{color:var(--terra)}
+button,.btn{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;cursor:pointer;transition:.2s}button:hover{transform:translateY(-1px);border-color:var(--bronze)}
+.primary{background:var(--terra);color:#fff;border-color:var(--terra)}
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:430px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 24px 60px #7a341833}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translateX(-1.5%)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,#241207dd)}
+.hero .in{position:relative;padding:34px;max-width:680px}.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:800;color:#ffd98a}
+.hero h1{font-size:clamp(38px,6vw,64px);margin:8px 0}.hero p{max-width:560px}
+.arc{margin:-42px 18px 0;position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 18px 44px #7a341822}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}.stat b{font-family:Fraunces;font-size:clamp(24px,4vw,38px);display:block;color:var(--terra)}.stat small{color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+section{margin-top:52px}section>h2{font-size:clamp(30px,4.5vw,44px)} .sub{color:var(--mut);max-width:680px;margin:8px 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+label{font-weight:700;display:block;margin:16px 0 6px}label:first-child{margin-top:0}
+input,select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+input[type=range]{accent-color:var(--terra);padding:0;border:0;background:none}
+.help{color:var(--mut);font-size:14px}.big{font-family:Fraunces;font-size:52px;color:var(--terra);line-height:1}
+.row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}.row:last-child{border:0}
+.pill{display:inline-block;background:#f3e2c7;color:#7a3418;font-weight:800;border-radius:999px;padding:4px 12px;font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 8px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}tr.best td{background:#f7e8cf;font-weight:800}
+.roof{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:16px 0}.panel{aspect-ratio:1.35;border-radius:6px;background:linear-gradient(145deg,#3d2c1e,#17100b);border:2px solid #b07a3f;opacity:.16;transition:.35s}.panel.on{opacity:1;transform:translateY(-2px)}
+.timeline{height:18px;background:#f0dfc6;border-radius:99px;overflow:hidden;margin:14px 0 6px}.timeline i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--terra));transition:width .6s}
+.chips{display:flex;flex-wrap:wrap;gap:9px}.chip.on{background:var(--ink);color:#fff}
+.check{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed var(--line);cursor:pointer}.check input{width:22px;height:22px;accent-color:var(--terra);flex:none}
+.check.done span{text-decoration:line-through;color:var(--mut)}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.guide{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}.guide h3{margin-bottom:8px}.guide p{color:var(--mut);font-size:15px}
+.flat{width:100%;border-radius:26px;max-height:420px;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--dark);color:#fff7e8;padding:13px 22px;border-radius:999px;font-weight:700;transition:.35s;z-index:60;max-width:92vw;text-align:center}#toast.show{transform:translate(-50%,0)}
+#coach{position:fixed;inset:0;background:#241207aa;z-index:55;display:none;place-items:center;padding:18px}#coach.show{display:grid}
+.coachbox{background:var(--card);border-radius:24px;padding:30px;max-width:460px;width:100%}.coachbox h2{margin:8px 0}
+footer{color:var(--mut);text-align:center;margin-top:56px;font-size:14px}
+@media(max-width:760px){.grid,.guides{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero .in{padding:24px}.arc{margin:-30px 4px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="intro" role="button" aria-label="Skip intro"><div><div class="sun"></div><h1>SolarKit</h1><p>Your roof is already earning. Let us count how much.</p><div class="bar"><i></i></div><small>Tap to skip</small></div></div>
+
+<div class="wrap">
+<header><div class="logo">Solar<span>Kit</span></div><button id="copyTop">Copy my plan</button></header>
+
+<div class="hero"><img src="solarkit-hero.webp" alt="Solar panels on a terracotta Kerala rooftop at golden hour" onerror="this.style.display='none'"><div class="shade"></div>
+<div class="in"><div class="kicker">Rooftop solar, in plain words</div><h1>Your roof can pay your electricity bill.</h1>
+<p>Tell SolarKit your monthly units. It sizes the system, works out the PM Surya Ghar subsidy, and shows when the panels have paid for themselves. No signup — everything stays on your phone.</p></div></div>
+
+<div class="arc"><div class="stats">
+<div class="stat"><b id="sKw">3 kW</b><small>Right size for you</small></div>
+<div class="stat"><b id="sSub">₹78,000</b><small>Govt subsidy</small></div>
+<div class="stat"><b id="sSave">₹2,450</b><small>Saved every month</small></div>
+<div class="stat"><b id="sPay">3.5 yrs</b><small>Payback time</small></div>
+</div></div>
+
+<section><h2>1 · Size it from your bill</h2><p class="sub">Look at last month's bill — the "units consumed" number is all you need. One kilowatt of panels makes roughly 120 units a month in most of India.</p>
+<div class="grid">
+<div class="card">
+<label for="units">Units you use a month: <span id="unitsVal">350</span></label>
+<input type="range" id="units" min="50" max="1000" step="10" value="350">
+<p class="help">150 units suits 1–2 kW · 150–300 suits 2–3 kW · above 300, go bigger.</p>
+<label for="city">Your city (sunshine differs)</label>
+<select id="city"><option value="1.08">Jaipur — strong sun</option><option value="1.05">Delhi</option><option value="1.02">Chennai</option><option value="1" selected>Kochi / Kerala</option><option value="0.98">Bengaluru</option><option value="0.97">Mumbai</option><option value="0.94">Kolkata</option><option value="0.9">Guwahati — softer sun</option></select>
+<label for="tariff">What you pay per unit (₹)</label>
+<input type="number" id="tariff" value="7" min="1" max="20" step="0.1">
+<label for="costKw">Installer price per kW (₹)</label>
+<input type="number" id="costKw" value="60000" min="30000" max="120000" step="1000">
+<p class="help">Typical 2026 quotes run ₹55,000–₹70,000 per kW all-in. Edit this with your real quote.</p>
+<label><input type="checkbox" id="special" style="width:auto"> Special-category state (NE, Uttarakhand, Himachal, J&amp;K, Ladakh, islands)</label>
+</div>
+<div class="card">
+<span class="pill">Your plan</span>
+<div class="big" id="planKw" style="margin:12px 0 4px">3 kW</div>
+<p class="help" id="planLine">Makes about 360 units a month — covering your 350.</p>
+<div class="row"><span>System price</span><b id="rCost">₹1,80,000</b></div>
+<div class="row"><span>PM Surya Ghar subsidy</span><b id="rSub">− ₹78,000</b></div>
+<div class="row"><span>You finally pay</span><b id="rNet">₹1,02,000</b></div>
+<div class="row"><span>Monthly saving</span><b id="rSave">₹2,450</b></div>
+<div class="row"><span>Payback</span><b id="rPay">3.5 years</b></div>
+<div class="row"><span>25-year gain (after cost)</span><b id="rLife">₹5,74,449</b></div>
+<p class="help" style="margin-top:12px">Subsidy: ₹30,000/kW for the first 2 kW + ₹18,000 for the 3rd — capped at ₹78,000 (₹85,800 special-category). Scheme runs to 31 March 2027. You pay the installer first; subsidy lands in your bank after commissioning.</p>
+</div></div></section>
+
+<section><h2>2 · Compare sizes side by side</h2><p class="sub">Bigger is not always better — subsidy stops growing at 3 kW, and extra units you cannot use earn very little.</p>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>Size</th><th>Units/mo</th><th>Price</th><th>Subsidy</th><th>You pay</th><th>Save/mo</th><th>Payback</th></tr></thead><tbody id="compare"></tbody></table></div></section>
+
+<section><h2>3 · Will it fit your roof?</h2><p class="sub">Each modern panel is about 540 watts. Allow roughly 90 sq ft of shade-free roof per kilowatt, facing south if you can.</p>
+<div class="grid"><div class="card">
+<div class="big" id="panelCount">6 panels</div><p class="help" id="roofLine">About 270 sq ft of clear roof — roughly a 15 × 18 ft patch.</p>
+<div class="roof" id="roofGrid" aria-hidden="true"></div>
+<div class="chips" id="dirChips"><button class="chip on" data-f="1">South facing</button><button class="chip" data-f="0.92">East / West</button><button class="chip" data-f="0.78">North facing</button><button class="chip" data-f="0.85">Some shade</button></div>
+<p class="help" id="dirNote" style="margin-top:12px">South is the sweet spot in India — full output.</p>
+</div>
+<div class="card"><h3 style="font-size:26px">Paying by loan?</h3><p class="help">PM Surya Ghar loans start near 6% for up to ₹2 lakh. See the EMI against your monthly saving.</p>
+<label for="rate">Loan interest (% a year)</label><input type="number" id="rate" value="7" min="1" max="18" step="0.1">
+<label for="years">Loan years</label><input type="number" id="years" value="5" min="1" max="10">
+<div class="row" style="margin-top:14px"><span>Monthly EMI</span><b id="emi">₹2,020</b></div>
+<div class="row"><span>Monthly saving</span><b id="emiSave">₹2,450</b></div>
+<p class="help" id="emiNote" style="margin-top:10px">Your saving covers the EMI — the roof pays its own loan.</p>
+<h3 style="font-size:22px;margin-top:22px">Payback journey</h3>
+<div class="timeline"><i id="payBar" style="width:14%"></i></div>
+<p class="help" id="payNote">Paid back in 3.5 of the panels' 25-year life. The rest is nearly free power.</p>
+</div></div></section>
+
+<section><h2>4 · Apply without the runaround</h2><p class="sub">Tick these off as you go — SolarKit remembers on this device.</p>
+<div class="card" id="steps"></div></section>
+
+<section><h2>5 · After it is on your roof</h2><p class="sub">Log the units your inverter app shows each month. Watch your real saving grow.</p>
+<div class="grid"><div class="card">
+<label for="logMonth">Month</label><input type="month" id="logMonth">
+<label for="logUnits">Units generated</label><input type="number" id="logUnits" placeholder="e.g. 342" min="0">
+<button class="primary" id="addLog" style="margin-top:16px">Add this month</button>
+<div class="row" style="margin-top:16px"><span>Total generated</span><b id="logTotal">0 units</b></div>
+<div class="row"><span>Worth so far</span><b id="logWorth">₹0</b></div>
+</div><div class="card"><h3 style="font-size:24px;margin-bottom:10px">Your generation diary</h3><div id="logList"><p class="help">Nothing logged yet. Your first sunny month will feel good here.</p></div></div></div></section>
+
+<section><h2>Plain-words guides</h2><p class="sub">Six things every rooftop owner should know before signing a quote.</p>
+<div class="guides" id="guides"></div></section>
+
+<section><img class="flat" src="solarkit-flatlay.webp" alt="Solar planning flat-lay with compass, chai and a roof sketch" onerror="this.style.display='none'">
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="primary" id="copyBtn">Copy my solar plan</button><button id="erase">Erase my data</button></div>
+<p class="help" style="margin-top:14px">Estimates only — actual generation depends on your roof, shade and weather, and subsidy rules can change. Confirm on pmsuryaghar.gov.in before you commit.</p></section>
+
+<footer>SolarKit · made for Indian rooftops · your data never leaves this browser</footer>
+</div>
+
+<div id="coach"><div class="coachbox"><span class="pill" id="coachStep">Step 1 of 3</span><h2 id="coachTitle">Start with your bill</h2><p class="help" id="coachText">Slide to the units you use each month. SolarKit sizes the system instantly.</p>
+<div style="display:flex;gap:10px;margin-top:20px"><button class="primary" id="coachNext">Next</button><button id="coachSkip">Skip tour</button></div></div></div>
+<div id="toast"></div>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var KEY='solarkit-v1', state={steps:[],logs:[],seen:false};
+try{var raw=localStorage.getItem(KEY); if(raw) state=Object.assign(state,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function subsidy(kw,special){var a=special?33000:30000,b=special?19800:18000;return Math.round(Math.min(kw,2)*a+Math.max(0,Math.min(kw-2,1))*b)}
+var dirF=1;
+function plan(kw,units,tariff,costKw,special,cityF){
+ var gen=kw*120*cityF*dirF, cost=kw*costKw, sub=subsidy(kw,special), net=cost-sub;
+ var save=Math.min(gen,units)*tariff, pay=save>0?net/(save*12):99;
+ var life=0; for(var y=0;y<25;y++) life+=save*12*Math.pow(0.993,y);
+ return {kw:kw,gen:gen,cost:cost,sub:sub,net:net,save:save,pay:pay,life:life-net};
+}
+function current(){
+ var units=+$('units').value, tariff=+$('tariff').value||7, costKw=+$('costKw').value||60000;
+ var cityF=+$('city').value, special=$('special').checked;
+ var kw=Math.min(10,Math.max(1,Math.ceil((units/(120*cityF))*2)/2));
+ return {units:units,tariff:tariff,costKw:costKw,cityF:cityF,special:special,p:plan(kw,units,tariff,costKw,special,cityF)};
+}
+function render(){
+ var c=current(),p=c.p;
+ $('unitsVal').textContent=c.units;
+ $('sKw').textContent=p.kw+' kW'; $('sSub').textContent=inr(p.sub);
+ $('sSave').textContent=inr(p.save); $('sPay').textContent=p.pay.toFixed(1)+' yrs';
+ $('planKw').textContent=p.kw+' kW';
+ $('planLine').textContent='Makes about '+Math.round(p.gen)+' units a month — '+(p.gen>=c.units?'covering your '+c.units+'.':'covering '+Math.round(p.gen/c.units*100)+'% of your '+c.units+'.');
+ $('rCost').textContent=inr(p.cost); $('rSub').textContent='− '+inr(p.sub);
+ $('rNet').textContent=inr(p.net); $('rSave').textContent=inr(p.save);
+ $('rPay').textContent=p.pay.toFixed(1)+' years'; $('rLife').textContent=inr(p.life);
+ var rows=[1,2,3,5].map(function(kw){var q=plan(kw,c.units,c.tariff,c.costKw,c.special,c.cityF);
+  return '<tr'+(kw===p.kw?' class="best"':'')+'><td>'+kw+' kW'+(kw===p.kw?' · yours':'')+'</td><td>'+Math.round(q.gen)+'</td><td>'+inr(q.cost)+'</td><td>'+inr(q.sub)+'</td><td>'+inr(q.net)+'</td><td>'+inr(q.save)+'</td><td>'+q.pay.toFixed(1)+' yrs</td></tr>'}).join('');
+ $('compare').innerHTML=rows;
+ var panels=Math.ceil(p.kw*1000/540), area=Math.round(p.kw*90);
+ $('panelCount').textContent=panels+' panels';
+ $('roofLine').textContent='About '+area+' sq ft of clear roof — roughly a '+Math.round(Math.sqrt(area)*0.85)+' × '+Math.round(Math.sqrt(area)/0.85)+' ft patch.';
+ var cells=''; for(var i=0;i<18;i++) cells+='<div class="panel'+(i<panels?' on':'')+'"></div>';
+ $('roofGrid').innerHTML=cells;
+ var r=(+$('rate').value||7)/1200, n=(+$('years').value||5)*12;
+ var emi=r>0?p.net*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):p.net/n;
+ $('emi').textContent=inr(emi); $('emiSave').textContent=inr(p.save);
+ $('emiNote').textContent=emi<=p.save?'Your saving covers the EMI — the roof pays its own loan.':'EMI is '+inr(emi-p.save)+' more than the saving — a longer loan or bigger down-payment closes the gap.';
+ $('payBar').style.width=Math.min(100,p.pay/25*100)+'%';
+ $('payNote').textContent='Paid back in '+p.pay.toFixed(1)+' of the panels’ 25-year life. The rest is nearly free power.';
+ renderLogs(c.tariff);
+}
+var STEPS=['Register on pmsuryaghar.gov.in with your electricity consumer number','Apply for rooftop solar and wait for DISCOM feasibility approval','Get quotes from 2–3 empanelled vendors — compare price per kW, not just total','Sign the agreement; confirm panels are ALMM-listed Indian modules','Installation, then DISCOM inspection and net-meter fitting','Commissioning certificate uploaded — subsidy reaches your bank by DBT'];
+function renderSteps(){
+ $('steps').innerHTML=STEPS.map(function(s,i){
+  var done=state.steps.indexOf(i)>-1;
+  return '<label class="check'+(done?' done':'')+'"><input type="checkbox" data-step="'+i+'"'+(done?' checked':'')+'><span>'+(i+1)+'. '+s+'</span></label>'}).join('');
+ Array.prototype.forEach.call(document.querySelectorAll('[data-step]'),function(cb){
+  cb.addEventListener('change',function(){var i=+cb.dataset.step;
+   if(cb.checked&&state.steps.indexOf(i)<0)state.steps.push(i);
+   if(!cb.checked)state.steps=state.steps.filter(function(x){return x!==i});
+   save();renderSteps();toast(state.steps.length+' of '+STEPS.length+' steps done');});});
+}
+function renderLogs(tariff){
+ var total=state.logs.reduce(function(a,l){return a+l.units},0);
+ $('logTotal').textContent=total.toLocaleString('en-IN')+' units';
+ $('logWorth').textContent=inr(total*(tariff||7));
+ $('logList').innerHTML=state.logs.length?state.logs.slice().sort(function(a,b){return b.month.localeCompare(a.month)}).map(function(l){
+  return '<div class="row"><span>'+l.month+'</span><b>'+l.units+' units</b></div>'}).join('')
+  :'<p class="help">Nothing logged yet. Your first sunny month will feel good here.</p>';
+}
+var GUIDES=[['Net metering, simply','Your meter runs both ways. Daytime extra units go to the grid; at night you draw back. You pay only for the difference, plus fixed charges.'],
+['Why 3 kW is the sweet spot','Subsidy caps at ₹78,000 at 3 kW. Beyond that you pay full price per extra kilowatt — worth it only if your usage is truly high.'],
+['On-grid vs hybrid','On-grid is cheapest and subsidy-friendly, but stops during power cuts. Hybrid adds a battery for backup — costlier, and batteries need replacing in 5–7 years.'],
+['Reading a vendor quote','Ask: panel brand and wattage, inverter brand, structure material, wire quality, and who handles DISCOM paperwork. Cheapest per kW often hides thin structure.'],
+['Cleaning and care','Dust can cut output 10–20%. A gentle wash every 2–4 weeks (early morning, soft cloth, no harsh chemicals) keeps generation honest.'],
+['Warranties that matter','Panels usually carry 12-year product and 25-year performance warranty; inverters 5–10 years. Get both in writing, with Indian service support.']];
+$('guides').innerHTML=GUIDES.map(function(g){return '<article class="guide"><h3>'+g[0]+'</h3><p>'+g[1]+'</p></article>'}).join('');
+
+['units','city','tariff','costKw','special','rate','years'].forEach(function(id){
+ $(id).addEventListener('input',render); $(id).addEventListener('change',render);});
+Array.prototype.forEach.call(document.querySelectorAll('#dirChips .chip'),function(ch){
+ ch.addEventListener('click',function(){
+  Array.prototype.forEach.call(document.querySelectorAll('#dirChips .chip'),function(x){x.classList.remove('on')});
+  ch.classList.add('on'); dirF=+ch.dataset.f;
+  $('dirNote').textContent=dirF===1?'South is the sweet spot in India — full output.':
+   'That direction makes about '+Math.round(dirF*100)+'% of south-facing output — SolarKit has adjusted your numbers.';
+  render();});});
+$('addLog').addEventListener('click',function(){
+ var m=$('logMonth').value, u=+$('logUnits').value;
+ if(!m||!u){toast('Pick a month and enter the units first');return}
+ state.logs=state.logs.filter(function(l){return l.month!==m});
+ state.logs.push({month:m,units:u}); save(); render();
+ toast('Logged '+u+' units for '+m);});
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+function copyPlan(){
+ var c=current(),p=c.p;
+ var txt='My SolarKit plan: '+p.kw+' kW rooftop solar for '+c.units+' units/month. Price '+inr(p.cost)+', PM Surya Ghar subsidy '+inr(p.sub)+', I pay '+inr(p.net)+'. Saves about '+inr(p.save)+'/month, payback '+p.pay.toFixed(1)+' years. https://abhiramunni.github.io/solarkit/';
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('Plan copied — paste it anywhere')},function(){toast(txt)})}
+ else toast(txt);
+}
+$('copyBtn').addEventListener('click',copyPlan); $('copyTop').addEventListener('click',copyPlan);
+var armed=false;
+$('erase').addEventListener('click',function(){
+ if(!armed){armed=true;$('erase').textContent='Tap again to erase everything';setTimeout(function(){armed=false;$('erase').textContent='Erase my data'},3000);return}
+ state={steps:[],logs:[],seen:true};save();renderSteps();render();armed=false;$('erase').textContent='Erase my data';toast('All SolarKit data erased');});
+
+var intro=$('intro');
+function closeIntro(){intro.classList.add('gone'); if(!state.seen){setTimeout(function(){$('coach').classList.add('show')},350)}}
+intro.addEventListener('click',closeIntro);
+setTimeout(closeIntro,state.seen?1200:4200);
+var COACH=[['Start with your bill','Slide to the units you use each month. SolarKit sizes the system instantly.'],
+['Subsidy and payback','See the PM Surya Ghar subsidy, what you finally pay, and when panels pay for themselves.'],
+['Then apply, step by step','Tick off the application steps and log generation after installation.']];
+var ci=0;
+function showCoach(){$('coachStep').textContent='Step '+(ci+1)+' of 3';$('coachTitle').textContent=COACH[ci][0];$('coachText').textContent=COACH[ci][1];$('coachNext').textContent=ci===2?'Start planning':'Next'}
+$('coachNext').addEventListener('click',function(){ci++;if(ci>2){endCoach()}else showCoach()});
+$('coachSkip').addEventListener('click',endCoach);
+function endCoach(){$('coach').classList.remove('show');state.seen=true;save()}
+showCoach(); renderSteps(); render();
+</script></body></html>
