@@ -1,0 +1,5 @@
+SolarKit 1.0.0
+index.html — the app
+solarkit-hero.webp / solarkit-flatlay.webp — AI-generated photography
+qa-test.js — 28 jsdom assertions
+README + topic docs
